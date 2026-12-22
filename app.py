@@ -5,12 +5,12 @@ from ddgs import DDGS
 import requests
 
 class GoogleTranslater:
-    def__init__(self, source='auto' , target='en':
+    def__init__(self, source='auto' , target='en'):
                 self.source = source
                 self.target = target 
     def translate(self , text):
         url = "https://googleapis.com"
-        params = {"client": "gtx", "sl": self.source, "tl"self.target, "dt"; "t","q": text}
+        params = {"client": "gtx", "sl": self.source, "tl": self.target, "dt": "t", "q": text}
         res = requests.get(url, params=params, timeout=10).json()
         return "".join([item[0] for item in res[0] if item[0]])
 
