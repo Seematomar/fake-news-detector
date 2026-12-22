@@ -2,7 +2,17 @@ import re
 from flask import Flask, render_template, request, jsonify
 from transformers import pipeline
 from ddgs import DDGS
-from deep_translator import GoogleTranslator
+import requests
+
+class GoogleTranslater:
+    def__init__(self, source='auto' , target='en':
+                self.source = source
+    self.target = target 
+    def translated(self , text):
+        url = "https://googleapis.com"
+        params = {"client": "gtx", "sl": self.source, :tl":self.target, "dt"; "t","q": text}
+        res = requests.get(url, params=params, timeout=10).json()
+        return "".join([item[0] for item in res[0] if item[0]])
 
 app = Flask(__name__)
 
