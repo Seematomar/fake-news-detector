@@ -10,7 +10,7 @@ class GoogleTranslater:
                 self.target = target 
     def translate(self , text):
         url = "https://googleapis.com"
-        params = {"client": "gtx", "sl": self.source, :tl":self.target, "dt"; "t","q": text}
+        params = {"client": "gtx", "sl": self.source, :"tl":self.target, "dt"; "t","q": text}
         res = requests.get(url, params=params, timeout=10).json()
         return "".join([item[0] for item in res[0] if item[0]])
 
